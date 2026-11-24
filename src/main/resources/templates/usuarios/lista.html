@@ -38,7 +38,7 @@
 				<tbody>
 					<tr th:each="u : ${usuarios}">
 						<td th:text="${u.id}">1</td>
-						<td><a th:href="@{/usuarios/{id}(id=${u.id})}"><spanth:text="${u.nome}">João Fulano</span></a></td>
+						<td><a th:href="@{/usuarios/{id}(id=${u.id})}"><span th:text="${u.nome}">Fulano</span></a></td>
 						<td th:text="${u.matricula}">Matricula</td>
 					</tr>
 				</tbody>

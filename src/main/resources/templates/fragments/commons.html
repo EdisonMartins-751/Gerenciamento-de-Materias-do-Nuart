@@ -21,10 +21,10 @@
 			<div class="container">
 				<ul>
 					<li><a href="#" th:href="@{/}">Início</a></li>
-					<li sec:authorize="hasRole('PROFESSOR')"><a href="#" th:href="@{/administrativo}">Administrativo</a></li>
+					<li sec:authorize="hasRole('PROFESSOR')"><a href="#" th:href="@{/alunos}">Administrativo</a></li>
 					<li sec:authorize="hasRole('PROFESSOR')"><a href="#" th:href="@{/usuarios}">Usuarios</a></li>
-					<li sec:authorize="hasRole('ALUNO')"><a href="#" th:href="@{/estoque}">Estoque</a></li>
-					<li sec:authorize="hasRole('BOLSISTA')"><a href="#" th:href="@{/vendas}">Vendas</a></li>
+					<li sec:authorize="hasAnyRole('ALUNO' , 'BOLSISTA', 'PROFESSOR')"><a href="#" th:href="@{/materiais}">Materiais</a></li>
+					<li sec:authorize="hasAnyRole('BOLSISTA', 'PROFESSOR')"><a href="#" th:href="@{/emp-dev}">Emprestimo/Devolução</a></li>
 					<li sec:authorize="!isAuthenticated()"><a href="#" th:href="@{/login}">Login</a></li>
 					<li sec:authorize="isAuthenticated()"><a href="#" th:href="@{/logout}">Logout</a></li>
 				</ul>

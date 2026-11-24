@@ -9,25 +9,24 @@ public class IdexController {
 	
 	@GetMapping("/")
 	public String index() {
-		System.out.println("Chamou o método index");
 		return "site/home";
 	}
 	
-	@GetMapping("/administrativo")
+	@GetMapping("/alunos")
 	@PreAuthorize("hasRole('PROFESSOR')")
 	public String administrativo() {
-		return "site/materiais";
-	}
-	
-	@GetMapping("/estoque")
-	@PreAuthorize("hasRole('ALUNO')")
-	public String estoque() {
 		return "site/alunos";
 	}
 	
-	@GetMapping("/vendas")
-	@PreAuthorize("hasRole('BOLSISTA')")
-	public String vendas() {
+	@GetMapping("/materiais")
+	@PreAuthorize("hasAnyRole('ALUNO', 'BOLSISTA', 'PROFESSOR')")
+	public String materiais() {
+		return "site/materiais";
+	}
+	
+	@GetMapping("/emp-dev")
+	@PreAuthorize("hasAnyRole('BOLSISTA', 'PROFESSOR')")
+	public String empdev() {
 		return "site/emp-dev";
 	}
 	
