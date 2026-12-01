@@ -3,36 +3,42 @@
 
 <head>
 	<meta charset="UTF-8">
-	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-	<!-- Compiled and minified CSS -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
-	<title>Security</title>
-	<!--Let browser know website is optimized for mobile-->
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Sair - Nuart</title>
+
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 </head>
 
-<body>
-	<div th:replace="~{fragments/commons :: cabecalho}"></div>
-		<div th:replace="~{fragments/commons :: menu}"></div>
-	<div class="container">
+<body class="grey lighten-4">
 
-		
-		<div class="row"></div>
+	<div th:replace="~{fragments/commons :: cabecalho}"></div>
+	<div th:replace="~{fragments/commons :: menu}"></div>
+
+	<div class="container" style="margin-top: 40px; margin-bottom: 40px;">
 		<div class="row">
-			<div class="card col s12 m6 offset-m3">
-<!--				<div class="card-title">-->
-<!--					<h3 class="center">-->
-<!--						<i class="small material-icons">restaurant</i>-->
-<!--						Cumê-->
-<!--					</h3>-->
-<!--				</div>-->
-				<div class="card-stacked">
-					<div class="card-content">
+			<div class="col s12 m8 offset-m2 l6 offset-l3">
+				<div class="card z-depth-2">
+					<div class="card-content center">
+						<span class="card-title red-text text-darken-2">
+							<i class="material-icons medium">exit_to_app</i><br>
+							Deseja realmente sair?
+						</span>
+						<p class="grey-text text-darken-1" style="margin-bottom: 20px;">
+							Você precisará fazer login novamente para acessar o sistema.
+						</p>
+
 						<form th:action="@{/logout}" method="post">
 							<div class="row">
-								<h5 class="col s12">Deseja realmente sair?</h5>
-								<div class="input-field col s12">
-									<button class="waves-effect waves-light btn col s12" type="submit">Logout</button>
+								<div class="col s6">
+									<a th:href="@{/}" class="waves-effect waves-light btn grey col s12">
+										Cancelar
+									</a>
+								</div>
+								<div class="col s6">
+									<button class="waves-effect waves-light btn red darken-2 col s12" type="submit">
+										Sair
+									</button>
 								</div>
 							</div>
 						</form>
@@ -41,18 +47,19 @@
 			</div>
 		</div>
 	</div>
-	<!-- Compiled and minified JavaScript -->
-	<!-- Compiled and minified JavaScript -->
-	<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+
+	<div th:replace="~{fragments/commons :: rodape}"></div>
+
+	<script src="https://code.jquery.com/jquery-3.4.1.min.js"
+		integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
 	<script type="text/javascript">
 		$(document).ready(function () {
 			$('.sidenav').sidenav();
-		});
-		$(document).ready(function () {
 			$('select').formSelect();
 		});
 	</script>
+
 </body>
 
 </html>
