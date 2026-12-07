@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta charset="UTF-8">
+	<title>Histórico de Empréstimos - Nuart</title>
+</head>
+
+<body class="green lighten-5">
+
+	<div th:replace="~{fragments/commons :: cabecalho}"></div>
+	<div th:replace="~{fragments/commons :: menu}"></div>
+
+	<div class="container">
+		<div class="card-panel white">
+
+			<h4 class="green-text text-darken-4">Empréstimos e Devoluções</h4>
+
+			<div class="row">
+				<div class="input-field col s12 m8">
+					<i class="material-icons prefix green-text text-darken-3">search</i>
+					<input id="busca" type="text" placeholder="Pesquisar por material, nome ou matrícula...">
+				</div>
+				<div class="input-field col s12 m4">
+					<select id="status">
+						<option value="" selected>Todos</option>
+						<option value="aberto">Em aberto</option>
+						<option value="devolvido">Devolvidos</option>
+					</select>
+					<label>Situação</label>
+				</div>
+			</div>
+
+			<table class="highlight">
+				<thead class="green darken-4 white-text">
+					<tr>
+						<th>Material</th>
+						<th>Qtd</th>
+						<th>Usuário</th>
+						<th>Registrado por</th>
+						<th>Emprestado em</th>
+						<th>Devolvido em</th>
+						<th>Situação</th>
+					</tr>
+				</thead>
+				<tbody id="lista">
+					<tr th:each="e : ${emprestimos}" th:attr="data-status=${e.devolvido ? 'devolvido' : 'aberto'}">
+						<td th:text="${e.material.nome}">Material</td>
+						<td th:text="${e.quantidade}">1</td>
+						<td th:text="${e.usuario.nome + ' (' + e.usuario.matricula + ')'}">Fulano</td>
+						<td th:text="${e.registradoPor.nome}">Bolsista</td>
+						<td th:text="${#temporals.format(e.dataEmprestimo, 'dd/MM/yyyy HH:mm')}">01/01/2026</td>
+						<td th:text="${e.devolvido} ? ${#temporals.format(e.dataDevolucao, 'dd/MM/yyyy HH:mm')} : '—'">—</td>
+						<td>
+							<span th:if="${e.devolvido}" class="new badge green" data-badge-caption="Devolvido"></span>
+							<span th:unless="${e.devolvido}" class="new badge orange" data-badge-caption="Em aberto"></span>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+
+			<p id="aviso" class="center-align green-text text-darken-4" style="display: none; margin-top: 20px;">
+				Nenhum registro encontrado.
+			</p>
+
+		</div>
+	</div>
+
+	<div th:replace="~{fragments/commons :: rodape}"></div>
+
+	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+	<script>
+		function filtrar() {
+			var texto = $("#busca").val().toLowerCase();
+			var status = $("#status").val();
+			$("#lista tr").each(function () {
+				var okTexto = $(this).text().toLowerCase().indexOf(texto) > -1;
+				var okStatus = status === "" || $(this).data("status") === status;
+				$(this).toggle(okTexto && okStatus);
+			});
+			$("#aviso").toggle($("#lista tr:visible").length === 0);
+		}
+		$(document).ready(function () {
+			$('select').formSelect();
+			$("#busca").on("keyup", filtrar);
+			$("#status").on("change", filtrar);
+			filtrar();
+		});
+	</script>
+</body>
+</html>
