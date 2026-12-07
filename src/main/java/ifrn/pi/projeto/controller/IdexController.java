@@ -18,18 +18,6 @@ public class IdexController {
 		return "site/alunos";
 	}
 	
-	@GetMapping("/materiais")
-	@PreAuthorize("hasAnyRole('ALUNO', 'BOLSISTA', 'PROFESSOR')")
-	public String materiais() {
-		return "site/materiais";
-	}
-	
-	@GetMapping("/emp-dev")
-	@PreAuthorize("hasAnyRole('BOLSISTA', 'PROFESSOR')")
-	public String empdev() {
-		return "site/emp-dev";
-	}
-	
 	@GetMapping("/login")
 	public String login() {
 		return "login/login";

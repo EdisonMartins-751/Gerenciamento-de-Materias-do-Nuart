@@ -43,7 +43,7 @@ public class ProjetoController {
 		
 		usuario.setSenha(senhaCrypto);
 		
-		Cargo c = cr.findByNome("ROLE_ALUNO	");
+		Cargo c = cr.findByNome("ROLE_ALUNO");
 		List<Cargo> cargos = new ArrayList<Cargo>();
 		cargos.add(c);
 		usuario.setCargos(cargos);
