@@ -2,64 +2,95 @@
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head>
-	<!--Import Google Icon Font-->
 	<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-	<!-- Compiled and minified CSS -->
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"
-		media="screen,projection">
-
-	<!--Let browser know website is optimized for mobile-->
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 	<meta charset="UTF-8">
-	<title>Security</title>
+	<title>Lista de Usuários</title>
 </head>
 
-<body>
+<body class="green lighten-5">
 
 	<div th:replace="~{fragments/commons :: cabecalho}"></div>
 	<div th:replace="~{fragments/commons :: menu}"></div>
 
 	<div class="container">
-		<div class="row">
-			<h3>Lista de Usuários</h3>
-		</div>
-		
-		<div class="row">
+		<div class="card-panel white">
+			
+			<h4 class="green-text text-darken-4">Lista de Usuários</h4>
 
+			<!-- Campo de busca -->
+			<div class="input-field">
+				<i class="material-icons prefix green-text text-darken-3">search</i>
+				<input id="busca" type="text" placeholder="Pesquisar por nome ou matrícula...">
+			</div>
+
+			<!-- Tabela -->
 			<table class="highlight">
-
-				<thead>
+				<thead class="green darken-4 white-text">
 					<tr>
-						<th>Id</th>						
+						<th>Id</th>
 						<th>Nome</th>
-						<th>Matricula</th>
+						<th>Matrícula</th>
+						<th>Ações</th>
 					</tr>
 				</thead>
-				<tbody>
+				<tbody id="lista">
 					<tr th:each="u : ${usuarios}">
 						<td th:text="${u.id}">1</td>
-						<td><a th:href="@{/usuarios/{id}(id=${u.id})}"><span th:text="${u.nome}">Fulano</span></a></td>
+						<td th:text="${u.nome}">Fulano</td>
 						<td th:text="${u.matricula}">Matricula</td>
+						<td>
+							<a th:href="@{/usuarios/{id}(id=${u.id})}" class="btn-small green darken-2">
+								<i class="material-icons left">search</i>Ver
+							</a>
+						</td>
 					</tr>
 				</tbody>
 			</table>
 
+			<!-- Feedback quando não encontra nada -->
+			<p id="aviso" class="center-align green-text text-darken-4" style="display: none;">
+				Nenhum usuário encontrado.
+			</p>
+
 		</div>
 	</div>
-	<!-- Compiled and minified JavaScript -->
-	<!-- Compiled and minified JavaScript -->
-	<script src="https://code.jquery.com/jquery-3.4.1.min.js" integrity="sha256-CSXorXvZcTkaix6Yvo6HppcZGetbYMGWSFlBw8HfCJo=" crossorigin="anonymous"></script>
+
+	<div th:replace="~{fragments/commons :: rodape}"></div>
+
+	<script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
 	<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
-	<script type="text/javascript">
+
+	<script>
 		$(document).ready(function () {
 			$('.sidenav').sidenav();
-		});
-		$(document).ready(function () {
 			$('select').formSelect();
+
+			// Busca simples usando jQuery (que já está no projeto)
+			$("#busca").on("keyup", function () {
+				var texto = $(this).val().toLowerCase();
+				var achou = false;
+
+				$("#lista tr").each(function () {
+					var linha = $(this).text().toLowerCase();
+					if (linha.indexOf(texto) > -1) {
+						$(this).show();
+						achou = true;
+					} else {
+						$(this).hide();
+					}
+				});
+
+				// Mostra ou esconde o aviso
+				if (achou) {
+					$("#aviso").hide();
+				} else {
+					$("#aviso").show();
+				}
+			});
 		});
 	</script>
 
-	<div th:replace="~{fragments/commons :: rodape}"></div>
 </body>
-
 </html>
