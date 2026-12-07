@@ -43,13 +43,10 @@ public class ProjetoController {
 		
 		usuario.setSenha(senhaCrypto);
 		
-		Cargo c = cr.findByNome("ROLE_BOLSISTA");
+		Cargo c = cr.findByNome("ROLE_ALUNO	");
 		List<Cargo> cargos = new ArrayList<Cargo>();
 		cargos.add(c);
-		usuario.setPapeis(cargos);
-		
-		
-		System.out.println(usuario);
+		usuario.setCargos(cargos);
 
 		ur.save(usuario);
 		
@@ -94,7 +91,7 @@ public class ProjetoController {
 		}
 		
 		Usuario usuario = usuarioOpt.get();
-		usuario.setPapeis(usuarioForm.getCargos());
+		usuario.setCargos(usuarioForm.getCargos());
 		
 		ur.save(usuario);
 		

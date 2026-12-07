@@ -1,5 +1,6 @@
 package ifrn.pi.projeto.models;
 
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -62,6 +63,9 @@ public class Usuario implements UserDetails{
 	
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {
+		if (this.cargos == null) {
+			return new ArrayList<Cargo>();
+		}
 		return this.cargos;
 	}
 
@@ -79,7 +83,7 @@ public class Usuario implements UserDetails{
 		return cargos;
 	}
 
-	public void setPapeis(List<Cargo> cargos) {
+	public void setCargos(List<Cargo> cargos) {
 		this.cargos = cargos;
 	}
 
